@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rue Games</title>
+<meta name="description" content="Rue Games — Ankara'dan bağımsız mobil oyun stüdyosu. Independent mobile game studio from Ankara, Türkiye.">
+<link rel="icon" href="img/favicon.png">
+<meta property="og:title" content="Rue Games">
+<meta property="og:description" content="Independent mobile game studio · Ankara, Türkiye">
+<meta property="og:image" content="https://ruegames.com.tr/img/shogun-hero.jpg">
+<style>
+  :root { --ink:#0e1220; --ink2:#161b2e; --paper:#f3ead8; --muted:#a8a293; --gold:#d9b25a; --red:#c8323a; }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; background:var(--ink); color:var(--paper); font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+  .serif { font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif; }
+  a { color:var(--gold); }
+  .wrap { max-width:1040px; margin:0 auto; padding:0 24px; }
+  header { display:flex; align-items:center; justify-content:space-between; padding:22px 0; }
+  .logo { font-size:22px; letter-spacing:.18em; text-transform:uppercase; color:var(--paper); text-decoration:none; }
+  .logo b { color:var(--red); font-weight:600; }
+  nav { display:flex; gap:18px; align-items:center; font-size:15px; }
+  nav a { color:var(--muted); text-decoration:none; }
+  nav a:hover { color:var(--paper); }
+  .lang button { background:none; border:1px solid #2c3350; color:var(--muted); font:inherit; font-size:13px; padding:3px 9px; cursor:pointer; }
+  .lang button[aria-pressed="true"] { color:var(--ink); background:var(--gold); border-color:var(--gold); }
+  .intro { padding:56px 0 40px; }
+  .intro h1 { font-size:clamp(34px,6vw,58px); line-height:1.1; margin:0 0 14px; font-weight:500; }
+  .intro p { color:var(--muted); max-width:560px; margin:0; font-size:18px; }
+  .game { background:var(--ink2); border:1px solid #232a44; margin:20px 0 64px; }
+  .hero { display:block; width:100%; height:auto; aspect-ratio:1024/500; object-fit:cover; }
+  .game-body { display:grid; grid-template-columns:120px 1fr; gap:24px; padding:28px; align-items:start; }
+  .game-body > div { min-width:0; }
+  .intro p, .game p { overflow-wrap:anywhere; }
+  .icon { width:120px; height:120px; border-radius:24px; }
+  .game h2 { margin:0 0 4px; font-size:30px; font-weight:500; }
+  .tag { color:var(--gold); font-size:13px; letter-spacing:.14em; text-transform:uppercase; margin:0 0 12px; }
+  .game p { margin:0 0 12px; max-width:640px; }
+  .status { display:inline-block; font-size:14px; border:1px solid var(--gold); color:var(--gold); padding:4px 10px; margin:4px 0 14px; }
+  .links { font-size:15px; display:flex; flex-wrap:wrap; gap:6px 18px; }
+  .shots { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; padding:0 28px 28px; }
+  .shots img { width:100%; height:auto; aspect-ratio:9/16; object-fit:cover; display:block; border:1px solid #232a44; }
+  section h3 { font-size:26px; font-weight:500; margin:0 0 12px; }
+  .contact { padding:0 0 64px; }
+  .contact p { color:var(--muted); margin:0 0 6px; }
+  .mail { font-size:22px; }
+  footer { border-top:1px solid #232a44; padding:22px 0 40px; color:var(--muted); font-size:14px; }
+  [data-en] { display:none; }
+  html[lang="en"] [data-tr] { display:none; }
+  html[lang="en"] [data-en] { display:revert; }
+  @media (max-width:700px) {
+    nav .navlink { display:none; }
+    .game-body { grid-template-columns:72px 1fr; gap:16px; padding:20px; }
+    .icon { width:72px; height:72px; border-radius:16px; }
+    .shots { grid-template-columns:repeat(2,1fr); padding:0 20px 20px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="logo serif" href="./">Rue <b>Games</b></a>
+    <nav>
+      <a class="navlink" href="#games"><span data-tr>Oyunlar</span><span data-en>Games</span></a>
+      <a class="navlink" href="#contact"><span data-tr>İletişim</span><span data-en>Contact</span></a>
+      <span class="lang"><button type="button" data-set="tr">TR</button> <button type="button" data-set="en">EN</button></span>
+    </nav>
+  </header>
+
+  <section class="intro">
+    <h1 class="serif"><span data-tr>Küçük stüdyo,<br>büyük geceler.</span><span data-en>Small studio,<br>long nights.</span></h1>
+    <p><span data-tr>Rue Games, Ankara'da mobil oyunlar yapan bağımsız bir stüdyo.</span><span data-en>Rue Games is an independent studio making mobile games in Ankara, Türkiye.</span></p>
+  </section>
+
+  <section id="games">
+    <article class="game">
+      <img class="hero" src="img/shogun-hero.jpg" width="1024" height="500" alt="Shadow of the Shogun">
+      <div class="game-body">
+        <img class="icon" src="img/shogun-icon.png" width="120" height="120" alt="">
+        <div>
+          <h2 class="serif">Shadow of the Shogun</h2>
+          <p class="tag"><span data-tr>Samuray hayatta kalma · Android</span><span data-en>Samurai survival · Android</span></p>
+          <p><span data-tr>Gece çöktüğünde yalnız bir samuray olarak düşman dalgalarına karşı hayatta kal. Bambu ormanından karlı dağlara ve kızıl kaleye uzanan yolda yeteneklerini birleştir, efsanevi boss'ları yen ve Shogun'un gölgesiyle yüzleş.</span><span data-en>When night falls, survive endless waves as a lone samurai. Combine your skills on a road from the bamboo forest to the snowy peaks and the crimson castle, defeat legendary bosses and face the Shogun's shadow.</span></p>
+          <span class="status"><span data-tr>Google Play'de kapalı testte — yakında</span><span data-en>Closed testing on Google Play — coming soon</span></span>
+          <div class="links">
+            <a href="/shogun-legal/privacy-policy.html"><span data-tr>Gizlilik politikası</span><span data-en>Privacy policy</span></a>
+            <a href="/shogun-legal/terms-of-use.html"><span data-tr>Kullanım şartları</span><span data-en>Terms of use</span></a>
+            <a href="/shogun-legal/licenses.html"><span data-tr>Lisanslar</span><span data-en>Licenses</span></a>
+          </div>
+        </div>
+      </div>
+      <div class="shots">
+        <img src="img/01_menu.jpg" width="540" height="960" loading="lazy" alt="Shadow of the Shogun main menu">
+        <img src="img/04_tengu_lord.jpg" width="540" height="960" loading="lazy" alt="Fighting the Tengu Lord">
+        <img src="img/06_snow_fight.jpg" width="540" height="960" loading="lazy" alt="Fighting in the snow">
+        <img src="img/08_raizen.jpg" width="540" height="960" loading="lazy" alt="The final boss Raizen">
+      </div>
+    </article>
+  </section>
+
+  <section id="contact" class="contact">
+    <h3 class="serif"><span data-tr>İletişim</span><span data-en>Contact</span></h3>
+    <p><span data-tr>Destek, geri bildirim ve iş birliği için:</span><span data-en>Support, feedback and business:</span></p>
+    <p class="mail"><a href="mailto:destek@ruegames.com.tr">destek@ruegames.com.tr</a></p>
+    <p>Ankara, Türkiye</p>
+  </section>
+
+  <footer>
+    © 2026 Rue Games · <span data-tr>Bu site çerez kullanmaz ve ziyaretçileri izlemez.</span><span data-en>This site uses no cookies and does not track visitors.</span>
+  </footer>
+</div>
+<script>
+  (function () {
+    var root = document.documentElement;
+    function set(l) {
+      root.lang = l;
+      document.querySelectorAll('.lang button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.set === l); });
+    }
+    document.querySelectorAll('.lang button').forEach(function (b) { b.onclick = function () { set(b.dataset.set); }; });
+    set((navigator.language || 'tr').toLowerCase().indexOf('tr') === 0 ? 'tr' : 'en');
+  })();
+</script>
+</body>
+</html>
