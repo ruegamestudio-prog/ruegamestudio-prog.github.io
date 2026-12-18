@@ -4,148 +4,254 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rue Games</title>
-<meta name="description" content="Rue Games — Ankara'dan bağımsız mobil oyun stüdyosu. Independent mobile game studio from Ankara, Türkiye.">
+<meta name="description" content="Rue Games — Ankara'dan bağımsız oyun stüdyosu. Shadow of the Shogun ve Greenlight Tycoon. Independent game studio from Ankara, Türkiye.">
+<meta name="theme-color" content="#0e1220">
 <link rel="icon" href="img/favicon.png">
 <meta property="og:title" content="Rue Games">
-<meta property="og:description" content="Independent mobile game studio · Ankara, Türkiye">
-<meta property="og:image" content="https://ruegames.com.tr/img/shogun-hero.jpg">
+<meta property="og:description" content="Independent game studio · Ankara, Türkiye">
+<meta property="og:image" content="https://ruegames.com.tr/img/og.jpg">
+<meta property="og:url" content="https://ruegames.com.tr/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fonts/shippori.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-  :root { --ink:#0e1220; --ink2:#161b2e; --paper:#f3ead8; --muted:#a8a293; --gold:#d9b25a; --red:#c8323a; }
+  @font-face { font-family:"Shippori"; src:url(fonts/shippori.woff2) format("woff2"); font-weight:800; font-display:swap; }
+  @font-face { font-family:"Orbitron"; src:url(fonts/orbitron.woff2) format("woff2"); font-weight:400 900; font-display:swap; }
+  @font-face { font-family:"Exo 2"; src:url(fonts/exo2.woff2) format("woff2"); font-weight:400; font-display:swap; }
+  @font-face { font-family:"Exo 2"; src:url(fonts/exo2-semibold.woff2) format("woff2"); font-weight:600; font-display:swap; }
+
+  :root { --ink:#0e1220; --paper:#f3ead8; --muted:#b3ad9e; --line:#2a3148; --gold:#d9b25a; --red:#e0474f; --set:#0b0b12; --green:#34d399; --bar:68px; --pad:clamp(20px,4vw,56px); }
   * { box-sizing:border-box; }
-  html { scroll-behavior:smooth; }
-  body { margin:0; background:var(--ink); color:var(--paper); font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
-  .serif { font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif; }
-  a { color:var(--gold); }
-  .wrap { max-width:1040px; margin:0 auto; padding:0 24px; }
-  header { display:flex; align-items:center; justify-content:space-between; padding:22px 0; }
-  .logo { font-size:22px; letter-spacing:.18em; text-transform:uppercase; color:var(--paper); text-decoration:none; }
-  .logo b { color:var(--red); font-weight:600; }
-  nav { display:flex; gap:18px; align-items:center; font-size:15px; }
-  nav a { color:var(--muted); text-decoration:none; }
-  nav a:hover { color:var(--paper); }
-  .lang button { background:none; border:1px solid #2c3350; color:var(--muted); font:inherit; font-size:13px; padding:3px 9px; cursor:pointer; }
-  .lang button[aria-pressed="true"] { color:var(--ink); background:var(--gold); border-color:var(--gold); }
-  .intro { padding:56px 0 40px; }
-  .intro h1 { font-size:clamp(34px,6vw,58px); line-height:1.1; margin:0 0 14px; font-weight:500; }
-  .intro p { color:var(--muted); max-width:560px; margin:0; font-size:18px; }
-  .game { background:var(--ink2); border:1px solid #232a44; margin:20px 0 64px; }
-  .hero { display:block; width:100%; height:auto; aspect-ratio:1024/500; object-fit:cover; }
-  .game-body { display:grid; grid-template-columns:120px 1fr; gap:24px; padding:28px; align-items:start; }
-  .game-body > div { min-width:0; }
-  .intro p, .game p { overflow-wrap:anywhere; }
-  .icon { width:120px; height:120px; border-radius:24px; }
-  .game h2 { margin:0 0 4px; font-size:30px; font-weight:500; }
-  .tag { color:var(--gold); font-size:13px; letter-spacing:.14em; text-transform:uppercase; margin:0 0 12px; }
-  .game p { margin:0 0 12px; max-width:640px; }
-  .status { display:inline-block; font-size:14px; border:1px solid var(--gold); color:var(--gold); padding:4px 10px; margin:4px 0 14px; }
-  .links { font-size:15px; display:flex; flex-wrap:wrap; gap:6px 18px; }
-  .shots { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; padding:0 28px 28px; }
-  .shots img { width:100%; height:auto; aspect-ratio:9/16; object-fit:cover; display:block; border:1px solid #232a44; }
-  .shots.wide { grid-template-columns:repeat(2,1fr); }
-  .shots.wide img { aspect-ratio:16/9; }
-  .play { display:inline-block; background:var(--gold); color:var(--ink); font-weight:600; text-decoration:none; padding:10px 20px; margin:0 0 14px; }
-  .play:hover { background:var(--paper); }
-  .game .note { color:var(--muted); font-size:14px; margin:0; }
-  section h3 { font-size:26px; font-weight:500; margin:0 0 12px; }
-  .contact { padding:0 0 64px; }
-  .contact p { color:var(--muted); margin:0 0 6px; }
-  .mail { font-size:22px; }
-  footer { border-top:1px solid #232a44; padding:22px 0 40px; color:var(--muted); font-size:14px; }
+  html { scroll-behavior:smooth; -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale; }
+  body { margin:0; background:var(--ink); color:var(--paper); font:400 17px/1.6 "Exo 2",system-ui,"Segoe UI",sans-serif; }
+  h1,h2,p { margin:0; }
+  h2 { font-family:"Shippori",Georgia,serif; font-weight:800; line-height:1.12; text-wrap:balance; }
+  p { text-wrap:pretty; }
+  a { color:inherit; }
+  img { display:block; }
+  :focus-visible { outline:2px solid var(--gold); outline-offset:3px; }
+  .sr { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
   [data-en] { display:none; }
   html[lang="en"] [data-tr] { display:none; }
   html[lang="en"] [data-en] { display:revert; }
-  @media (max-width:700px) {
-    nav .navlink { display:none; }
-    .game-body { grid-template-columns:72px 1fr; gap:16px; padding:20px; }
-    .icon { width:72px; height:72px; border-radius:16px; }
-    .shots, .shots.wide { grid-template-columns:repeat(2,1fr); padding:0 20px 20px; }
-    .shots.wide { grid-template-columns:1fr; }
+
+  /* üst çubuk */
+  header { height:var(--bar); padding:0 var(--pad); display:flex; align-items:center; justify-content:space-between; }
+  .logo { font:800 23px/1 "Shippori",Georgia,serif; text-decoration:none; padding:12px 0; }
+  .logo b { color:var(--red); font-weight:inherit; }
+  nav { display:flex; align-items:center; gap:28px; }
+  nav a { color:var(--muted); text-decoration:none; padding:10px 0; transition:color .15s ease-out; }
+  nav a:hover { color:var(--paper); }
+  .lang { display:flex; }
+  .lang button { min-width:44px; height:44px; background:none; border:0; color:var(--muted); font:inherit; font-size:15px; cursor:pointer; }
+  .lang button[aria-pressed="true"] { color:var(--paper); font-weight:600; text-decoration:underline; text-decoration-color:var(--gold); text-decoration-thickness:2px; text-underline-offset:7px; }
+
+  /* oyunlar: ilk ekran */
+  .stage { display:flex; height:calc(100svh - var(--bar)); min-height:580px; max-height:940px; }
+  .door { position:relative; flex:1 1 0; min-width:0; overflow:hidden; display:flex; align-items:flex-end; isolation:isolate; transition:flex-grow .5s cubic-bezier(.2,.7,.2,1); }
+  .door .art { position:absolute; inset:0; z-index:-2; width:100%; height:100%; object-fit:cover; }
+  .door::before { content:""; position:absolute; inset:0; z-index:-1; }
+  .door-shogun .art { object-position:80% 0; }
+  .door-shogun::before { background:linear-gradient(to top,rgba(6,16,18,.94) 8%,rgba(6,16,18,.72) 30%,rgba(6,16,18,0) 56%); }
+  .door-green { background:var(--set); }
+  .door-green .art { height:calc(100% - 270px); object-fit:contain; object-position:50% 60%; }
+  .door-green::before { display:none; }
+  .door-text { padding:0 var(--pad) clamp(28px,5vh,52px); width:100%; max-width:760px; }
+  .door h2 { font-size:clamp(34px,3.3vw,54px); margin-bottom:12px; }
+  .door h2 a { text-decoration:none; }
+  .door h2 a::after { content:""; position:absolute; inset:0; }
+  .door h2 a:focus-visible { outline:0; }
+  .door h2 a:focus-visible::after { outline:3px solid var(--gold); outline-offset:-6px; }
+  .door-green h2 { font-family:"Orbitron",sans-serif; font-weight:500; font-size:clamp(28px,3.2vw,50px); }
+  .door-green h2 b { font-weight:inherit; color:var(--green); }
+  .door .state { color:var(--gold); font-weight:600; margin-top:8px; }
+  .door-green .state { color:var(--green); }
+  .acts { position:relative; display:flex; flex-wrap:wrap; align-items:center; gap:8px 24px; margin-top:22px; width:fit-content; }
+  .btn { display:inline-flex; align-items:center; min-height:48px; padding:0 24px; background:var(--gold); color:#14120b; font-weight:600; text-decoration:none; transition:background-color .15s ease-out,transform .15s ease-out; }
+  .btn:hover { background:var(--paper); }
+  .btn:active { transform:scale(.97); }
+  .btn.green { background:var(--green); }
+  .btn.green:hover { background:var(--paper); }
+  .more { display:inline-flex; align-items:center; min-height:48px; text-underline-offset:5px; text-decoration-color:var(--muted); }
+  .more:hover { text-decoration-color:currentColor; }
+  @media (hover:hover) and (min-width:861px) { .door:hover { flex-grow:1.22; } }
+
+  /* oyun ayrıntıları */
+  .detail { padding:clamp(64px,9vw,120px) var(--pad); }
+  .detail > * { max-width:1480px; margin-inline:auto; }
+  #shogun { background:#0b1918; }
+  #greenlight-tycoon { background:var(--set); }
+  .about { display:grid; grid-template-columns:5fr 6fr; gap:20px clamp(32px,6vw,96px); margin-bottom:clamp(36px,5vw,60px); }
+  .about h2 { font-size:clamp(32px,4.4vw,56px); }
+  #greenlight-tycoon h2 { font-family:"Orbitron",sans-serif; font-weight:500; font-size:clamp(26px,3.4vw,44px); line-height:1.25; }
+  .about p { font-size:19px; max-width:60ch; }
+  .about .small { color:var(--muted); font-size:15.5px; margin-top:16px; }
+  .about .btn { margin-top:24px; }
+  .links { display:flex; flex-wrap:wrap; gap:0 24px; margin-top:12px; }
+  .links a { color:var(--muted); font-size:15.5px; padding:10px 0; text-underline-offset:4px; transition:color .15s ease-out; }
+  .links a:hover { color:var(--paper); }
+
+  .shot { display:block; padding:0; border:0; background:none; cursor:zoom-in; overflow:hidden; width:100%; }
+  .shot img { width:100%; height:100%; object-fit:cover; outline:1px solid rgba(255,255,255,.1); outline-offset:-1px; transition:transform .4s cubic-bezier(.2,.7,.2,1); }
+  .phones { display:grid; grid-template-columns:repeat(5,1fr); gap:14px; }
+  .phones .shot { aspect-ratio:9/16; }
+  .wall { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+  .wall .shot { aspect-ratio:16/9; }
+  .wall .shot:first-child { grid-column:span 2; grid-row:span 2; aspect-ratio:auto; }
+  @media (hover:hover) { .shot:hover img { transform:scale(1.03); } }
+
+  /* stüdyo */
+  #studio { display:grid; grid-template-columns:5fr 6fr; gap:24px clamp(32px,6vw,96px); align-items:end; max-width:calc(1480px + 2*var(--pad)); margin:auto; padding:clamp(64px,9vw,120px) var(--pad); }
+  #studio h2 { font-size:clamp(36px,5vw,64px); }
+  #studio p { font-size:19px; max-width:46ch; }
+  .mail { display:inline-block; margin-top:14px; font-size:clamp(20px,2.4vw,28px); font-weight:600; color:var(--gold); text-underline-offset:6px; text-decoration-thickness:1px; }
+  footer { border-top:1px solid var(--line); padding:24px var(--pad) 36px; color:var(--muted); font-size:15px; display:flex; flex-wrap:wrap; gap:4px 24px; justify-content:space-between; }
+
+  /* büyük görsel */
+  dialog { width:100vw; height:100dvh; max-width:none; max-height:none; border:0; padding:0; background:#07090f; color:var(--paper); }
+  dialog[open] { display:grid; place-items:center; }
+  dialog img { max-width:calc(100vw - 32px); max-height:calc(100dvh - 136px); }
+  dialog button { position:absolute; min-width:48px; height:48px; padding:0 16px; background:none; border:0; color:inherit; font:600 16px "Exo 2",system-ui,sans-serif; cursor:pointer; }
+  dialog button:hover { color:var(--gold); }
+  .close { top:10px; right:calc(var(--pad) - 16px); }
+  .prev { bottom:10px; right:50%; } .next { bottom:10px; left:50%; }
+
+  @media (max-width:860px) {
+    .stage { flex-direction:column; height:auto; max-height:none; min-height:0; }
+    .door { flex:none; }
+    .door-shogun { height:clamp(580px,74svh,620px); }
+    .door-shogun .art { object-position:79% 0; height:88%; }
+    .door-shogun::before { background:linear-gradient(to top,#06100f 14%,rgba(6,16,18,.8) 36%,rgba(6,16,18,0) 60%); }
+    .door-green { display:block; padding-top:28px; }
+    .door-green .art { position:static; height:auto; max-height:420px; margin-bottom:20px; }
+    .about, #studio { grid-template-columns:1fr; }
+    .about p, #studio p { font-size:17.5px; }
+    .phones { grid-template-columns:none; grid-auto-flow:column; grid-auto-columns:min(62vw,260px); overflow-x:auto; scroll-snap-type:x mandatory; scroll-padding-inline:var(--pad); margin-inline:calc(-1*var(--pad)); padding-inline:var(--pad); max-width:none; }
+    .phones .shot { scroll-snap-align:start; }
+    .wall { grid-template-columns:1fr 1fr; gap:10px; }
+    .wall .shot:first-child { aspect-ratio:16/9; grid-row:auto; }
+    
   }
+  @media (max-width:460px) { nav { gap:14px; } nav .games-link { display:none; } }
+  @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } * { transition:none !important; } }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <a class="logo serif" href="./">Rue <b>Games</b></a>
-    <nav>
-      <a class="navlink" href="#games"><span data-tr>Oyunlar</span><span data-en>Games</span></a>
-      <a class="navlink" href="#contact"><span data-tr>İletişim</span><span data-en>Contact</span></a>
-      <span class="lang"><button type="button" data-set="tr">TR</button> <button type="button" data-set="en">EN</button></span>
-    </nav>
-  </header>
+<header>
+  <a class="logo" href="./">Rue <b>Games</b></a>
+  <nav>
+    <a class="games-link" href="#games"><span data-tr>Oyunlar</span><span data-en>Games</span></a>
+    <a href="#studio"><span data-tr>Stüdyo</span><span data-en>Studio</span></a>
+    <span class="lang"><button type="button" data-set="tr" aria-label="Türkçe">TR</button><button type="button" data-set="en" aria-label="English">EN</button></span>
+  </nav>
+</header>
 
-  <section class="intro">
-    <h1 class="serif"><span data-tr>Küçük stüdyo,<br>büyük geceler.</span><span data-en>Small studio,<br>long nights.</span></h1>
-    <p><span data-tr>Rue Games, Ankara'da mobil oyunlar yapan bağımsız bir stüdyo.</span><span data-en>Rue Games is an independent studio making mobile games in Ankara, Türkiye.</span></p>
-  </section>
+<main>
+  <h1 class="sr">Rue Games</h1>
 
-  <section id="games">
-    <article class="game">
-      <img class="hero" src="img/shogun-hero.jpg" width="1024" height="500" alt="Shadow of the Shogun">
-      <div class="game-body">
-        <img class="icon" src="img/shogun-icon.png" width="120" height="120" alt="">
-        <div>
-          <h2 class="serif">Shadow of the Shogun</h2>
-          <p class="tag"><span data-tr>Samuray hayatta kalma · Android</span><span data-en>Samurai survival · Android</span></p>
-          <p><span data-tr>Gece çöktüğünde yalnız bir samuray olarak düşman dalgalarına karşı hayatta kal. Bambu ormanından karlı dağlara ve kızıl kaleye uzanan yolda yeteneklerini birleştir, efsanevi boss'ları yen ve Shogun'un gölgesiyle yüzleş.</span><span data-en>When night falls, survive endless waves as a lone samurai. Combine your skills on a road from the bamboo forest to the snowy peaks and the crimson castle, defeat legendary bosses and face the Shogun's shadow.</span></p>
-          <span class="status"><span data-tr>Google Play'de kapalı testte — yakında</span><span data-en>Closed testing on Google Play — coming soon</span></span>
-          <div class="links">
-            <a href="/shogun-legal/privacy-policy.html"><span data-tr>Gizlilik politikası</span><span data-en>Privacy policy</span></a>
-            <a href="/shogun-legal/terms-of-use.html"><span data-tr>Kullanım şartları</span><span data-en>Terms of use</span></a>
-            <a href="/shogun-legal/licenses.html"><span data-tr>Lisanslar</span><span data-en>Licenses</span></a>
-          </div>
-        </div>
-      </div>
-      <div class="shots">
-        <img src="img/01_menu.jpg" width="540" height="960" loading="lazy" alt="Shadow of the Shogun main menu">
-        <img src="img/04_tengu_lord.jpg" width="540" height="960" loading="lazy" alt="Fighting the Tengu Lord">
-        <img src="img/06_snow_fight.jpg" width="540" height="960" loading="lazy" alt="Fighting in the snow">
-        <img src="img/08_raizen.jpg" width="540" height="960" loading="lazy" alt="The final boss Raizen">
+  <section class="stage" id="games" aria-label="Rue Games">
+    <article class="door door-shogun">
+      <img class="art" src="img/shogun-art.jpg" width="2000" height="1080" alt="" fetchpriority="high">
+      <div class="door-text">
+        <h2><a href="#shogun">Shadow of the Shogun</a></h2>
+        <p><span data-tr>Gece çöker, dalgalar başlar. Şafağa kadar hayatta kalman gereken bir samuray oyunu.</span><span data-en>Night falls and the waves begin. A samurai game about staying alive until dawn.</span></p>
+        <p class="state"><span data-tr>Android · Yakında Google Play'de</span><span data-en>Android · Coming soon to Google Play</span></p>
+        <div class="acts"><a class="btn" href="#shogun"><span data-tr>Oyunu incele</span><span data-en>See the game</span></a></div>
       </div>
     </article>
-
-    <article class="game" id="greenlight-tycoon">
-      <a href="/greenlight-tycoon/"><img class="hero" src="img/greenlight-hero.jpg" width="1600" height="780" loading="lazy" alt="Greenlight Tycoon"></a>
-      <div class="game-body">
-        <img class="icon" src="img/greenlight-icon.png" width="120" height="120" alt="">
-        <div>
-          <h2 class="serif">Greenlight Tycoon</h2>
-          <p class="tag"><span data-tr>Stüdyo yönetimi · PC tarayıcı</span><span data-en>Studio management · PC browser</span></p>
-          <p><span data-tr>Sıfır bütçeyle garajda bir film stüdyosu kur. Kebapçıdan kayıp kedisini arayan Nermin Teyze'ye, absürt müşterilerle görüntülü görüş; afişi, fragmanı ve dublajı kendin hazırla, sonra prömiyerde eleştirmenlerin karşısına çık.</span><span data-en>Start a film studio in a garage with no budget. Take video calls from absurd clients, from a kebab master to an old lady searching for her lost cat. Make the poster, the trailer and the dub yourself, then face the critics at the premiere.</span></p>
-          <span class="status"><span data-tr>Ön gösterim — geliştirme sürüyor</span><span data-en>Preview — still in development</span></span><br>
-          <a class="play" href="/greenlight-tycoon/"><span data-tr>Tarayıcıda oyna</span><span data-en>Play in your browser</span></a>
-          <p class="note"><span data-tr>Bilgisayarda Chrome veya Edge önerilir; ilk açılışta yaklaşık 50 MB indirir. Bağımsız bir yarışma projesidir; CapCut veya ByteDance ile bağlantılı değildir.</span><span data-en>Best on a computer with Chrome or Edge; the first launch downloads about 50 MB. An independent competition project, not affiliated with CapCut or ByteDance.</span></p>
+    <article class="door door-green">
+      <img class="art" src="img/greenlight-art.jpg" width="1060" height="806" alt="">
+      <div class="door-text">
+        <h2><a href="#greenlight-tycoon">Greenlight <b>Tycoon</b></a></h2>
+        <p><span data-tr>Bir garaj, sıfır bütçe ve absürt müşteriler. Kendi film stüdyonu kur.</span><span data-en>A garage, no budget and absurd clients. Build your own film studio.</span></p>
+        <p class="state"><span data-tr>PC tarayıcı · Ön gösterim açık</span><span data-en>PC browser · Preview open</span></p>
+        <div class="acts">
+          <a class="btn green" href="/greenlight-tycoon/"><span data-tr>Tarayıcıda oyna</span><span data-en>Play in your browser</span></a>
+          <a class="more" href="#greenlight-tycoon"><span data-tr>Oyunu incele</span><span data-en>See the game</span></a>
         </div>
-      </div>
-      <div class="shots wide">
-        <img src="img/greenlight-call.jpg" width="1280" height="720" loading="lazy" alt="Video call with a client and her cat">
-        <img src="img/greenlight-poster.jpg" width="1280" height="720" loading="lazy" alt="Designing a film poster">
-        <img src="img/greenlight-premiere.jpg" width="1280" height="720" loading="lazy" alt="Premiere results and reviews">
-        <img src="img/greenlight-studio.jpg" width="1280" height="720" loading="lazy" alt="The fully upgraded studio">
       </div>
     </article>
   </section>
 
-  <section id="contact" class="contact">
-    <h3 class="serif"><span data-tr>İletişim</span><span data-en>Contact</span></h3>
-    <p><span data-tr>Destek, geri bildirim ve iş birliği için:</span><span data-en>Support, feedback and business:</span></p>
-    <p class="mail"><a href="mailto:destek@ruegames.com.tr">destek@ruegames.com.tr</a></p>
-    <p>Ankara, Türkiye</p>
+  <section class="detail" id="shogun">
+    <div class="about">
+      <h2><span data-tr>Şafağa kadar dayan.</span><span data-en>Hold on until dawn.</span></h2>
+      <div>
+        <p><span data-tr>Gece çöktüğünde yalnız bir samuray olarak düşman dalgalarına karşı hayatta kal. Bambu ormanından karlı dağlara ve kızıl kaleye uzanan yolda yeteneklerini birleştir, efsanevi boss'ları yen ve Shogun'un gölgesiyle yüzleş.</span><span data-en>When night falls, survive endless waves as a lone samurai. Combine your skills on a road from the bamboo forest to the snowy peaks and the crimson castle, defeat legendary bosses and face the Shogun's shadow.</span></p>
+        <p class="small"><span data-tr>Shadow of the Shogun şu anda Google Play'de kapalı testte.</span><span data-en>Shadow of the Shogun is in closed testing on Google Play.</span></p>
+        <div class="links">
+          <a href="/shogun-legal/privacy-policy.html"><span data-tr>Gizlilik politikası</span><span data-en>Privacy policy</span></a>
+          <a href="/shogun-legal/terms-of-use.html"><span data-tr>Kullanım şartları</span><span data-en>Terms of use</span></a>
+          <a href="/shogun-legal/licenses.html"><span data-tr>Lisanslar</span><span data-en>Licenses</span></a>
+        </div>
+      </div>
+    </div>
+    <div class="phones">
+      <button class="shot" type="button"><img src="img/01_menu.jpg" width="720" height="1280" loading="lazy" alt="Shadow of the Shogun: ana menü / main menu"></button>
+      <button class="shot" type="button"><img src="img/03_blessing.jpg" width="720" height="1280" loading="lazy" alt="Yetenek seçimi / Choosing a blessing"></button>
+      <button class="shot" type="button"><img src="img/04_tengu_lord.jpg" width="720" height="1280" loading="lazy" alt="Tengu Lordu savaşı / Fighting the Tengu Lord"></button>
+      <button class="shot" type="button"><img src="img/06_snow_fight.jpg" width="720" height="1280" loading="lazy" alt="Karda savaş / Fighting in the snow"></button>
+      <button class="shot" type="button"><img src="img/08_raizen.jpg" width="720" height="1280" loading="lazy" alt="Son boss Raizen / The final boss Raizen"></button>
+    </div>
   </section>
 
-  <footer>
-    © 2026 Rue Games · <span data-tr>Bu site çerez kullanmaz ve ziyaretçileri izlemez.</span><span data-en>This site uses no cookies and does not track visitors.</span>
-  </footer>
-</div>
+  <section class="detail" id="greenlight-tycoon">
+    <div class="about">
+      <h2><span data-tr>Bu oyunda “Film Çek” butonu yok.</span><span data-en>There is no “Make Film” button.</span></h2>
+      <div>
+        <p><span data-tr>Kebapçıdan kayıp kedisini arayan Nermin Teyze'ye, absürt müşterilerle görüntülü görüş. Afişi, fragmanı ve dublajı kendin hazırla, sonra prömiyerde eleştirmenlerin karşısına çık.</span><span data-en>Take video calls from absurd clients, from a kebab master to an old lady searching for her lost cat. Make the poster, the trailer and the dub yourself, then face the critics at the premiere.</span></p>
+        <a class="btn green" href="/greenlight-tycoon/"><span data-tr>Tarayıcıda oyna</span><span data-en>Play in your browser</span></a>
+        <p class="small"><span data-tr>Geliştirmesi sürüyor. Bilgisayarda Chrome veya Edge önerilir; ilk açılışta yaklaşık 50 MB indirir. Bağımsız bir yarışma projesidir; CapCut veya ByteDance ile bağlantılı değildir.</span><span data-en>Still in development. Best on a computer with Chrome or Edge; the first launch downloads about 50 MB. An independent competition project, not affiliated with CapCut or ByteDance.</span></p>
+      </div>
+    </div>
+    <div class="wall">
+      <button class="shot" type="button"><img data-shot="call" src="img/greenlight-call-tr.jpg" width="1440" height="810" loading="lazy" alt="Nermin Teyze ile görüntülü görüşme / Video call with a client and her cat"></button>
+      <button class="shot" type="button"><img data-shot="poster" src="img/greenlight-poster-tr.jpg" width="1440" height="810" loading="lazy" alt="Film afişi tasarımı / Designing a film poster"></button>
+      <button class="shot" type="button"><img data-shot="premiere" src="img/greenlight-premiere-tr.jpg" width="1440" height="810" loading="lazy" alt="Prömiyer sonucu / Premiere results"></button>
+    </div>
+  </section>
+
+  <section id="studio">
+    <h2><span data-tr>Küçük stüdyo, büyük geceler.</span><span data-en>Small studio, long nights.</span></h2>
+    <div>
+      <p><span data-tr>Rue Games, Ankara'da mobil ve tarayıcı oyunları yapan bağımsız bir stüdyo. Destek, geri bildirim ve iş birliği için yaz:</span><span data-en>Rue Games is an independent studio making mobile and browser games in Ankara, Türkiye. For support, feedback and business, write to:</span></p>
+      <a class="mail" href="mailto:destek@ruegames.com.tr">destek@ruegames.com.tr</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <span>© 2026 Rue Games · Ankara, Türkiye</span>
+  <span><span data-tr>Bu site çerez kullanmaz ve ziyaretçileri izlemez.</span><span data-en>This site uses no cookies and does not track visitors.</span></span>
+</footer>
+
+<dialog id="viewer" aria-label="Ekran görüntüsü / Screenshot">
+  <img alt="">
+  <button class="prev" type="button"><span data-tr>Önceki</span><span data-en>Previous</span></button>
+  <button class="next" type="button"><span data-tr>Sonraki</span><span data-en>Next</span></button>
+  <button class="close" type="button"><span data-tr>Kapat</span><span data-en>Close</span></button>
+</dialog>
+
 <script>
   (function () {
-    var root = document.documentElement;
+    var root = document.documentElement, all = function (s, p) { return Array.prototype.slice.call((p || document).querySelectorAll(s)); };
     function set(l) {
       root.lang = l;
-      document.querySelectorAll('.lang button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.set === l); });
+      all('.lang button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.set === l); });
+      all('[data-shot]').forEach(function (i) { i.src = 'img/greenlight-' + i.dataset.shot + '-' + l + '.jpg'; });
     }
-    document.querySelectorAll('.lang button').forEach(function (b) { b.onclick = function () { set(b.dataset.set); }; });
+    all('.lang button').forEach(function (b) { b.onclick = function () { set(b.dataset.set); }; });
     set((navigator.language || 'tr').toLowerCase().indexOf('tr') === 0 ? 'tr' : 'en');
+
+    var view = document.getElementById('viewer'), big = view.querySelector('img'), list = [], at = 0;
+    function show(i) { at = (i + list.length) % list.length; big.src = list[at].src; big.alt = list[at].alt; }
+    all('.shot').forEach(function (b) {
+      b.onclick = function () { list = all('.shot img', b.parentNode); show(list.indexOf(b.firstElementChild)); view.showModal(); };
+    });
+    view.querySelector('.prev').onclick = function () { show(at - 1); };
+    view.querySelector('.next').onclick = function () { show(at + 1); };
+    view.querySelector('.close').onclick = function () { view.close(); };
+    view.onclick = function (e) { if (e.target === view) view.close(); };
+    view.onkeydown = function (e) { if (e.key === 'ArrowLeft') show(at - 1); if (e.key === 'ArrowRight') show(at + 1); };
   })();
 </script>
 </body>
