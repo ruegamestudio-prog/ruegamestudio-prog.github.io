@@ -41,6 +41,11 @@
   .links { font-size:15px; display:flex; flex-wrap:wrap; gap:6px 18px; }
   .shots { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; padding:0 28px 28px; }
   .shots img { width:100%; height:auto; aspect-ratio:9/16; object-fit:cover; display:block; border:1px solid #232a44; }
+  .shots.wide { grid-template-columns:repeat(2,1fr); }
+  .shots.wide img { aspect-ratio:16/9; }
+  .play { display:inline-block; background:var(--gold); color:var(--ink); font-weight:600; text-decoration:none; padding:10px 20px; margin:0 0 14px; }
+  .play:hover { background:var(--paper); }
+  .game .note { color:var(--muted); font-size:14px; margin:0; }
   section h3 { font-size:26px; font-weight:500; margin:0 0 12px; }
   .contact { padding:0 0 64px; }
   .contact p { color:var(--muted); margin:0 0 6px; }
@@ -53,7 +58,8 @@
     nav .navlink { display:none; }
     .game-body { grid-template-columns:72px 1fr; gap:16px; padding:20px; }
     .icon { width:72px; height:72px; border-radius:16px; }
-    .shots { grid-template-columns:repeat(2,1fr); padding:0 20px 20px; }
+    .shots, .shots.wide { grid-template-columns:repeat(2,1fr); padding:0 20px 20px; }
+    .shots.wide { grid-template-columns:1fr; }
   }
 </style>
 </head>
@@ -95,6 +101,27 @@
         <img src="img/04_tengu_lord.jpg" width="540" height="960" loading="lazy" alt="Fighting the Tengu Lord">
         <img src="img/06_snow_fight.jpg" width="540" height="960" loading="lazy" alt="Fighting in the snow">
         <img src="img/08_raizen.jpg" width="540" height="960" loading="lazy" alt="The final boss Raizen">
+      </div>
+    </article>
+
+    <article class="game" id="greenlight-tycoon">
+      <a href="/greenlight-tycoon/"><img class="hero" src="img/greenlight-hero.jpg" width="1600" height="780" loading="lazy" alt="Greenlight Tycoon"></a>
+      <div class="game-body">
+        <img class="icon" src="img/greenlight-icon.png" width="120" height="120" alt="">
+        <div>
+          <h2 class="serif">Greenlight Tycoon</h2>
+          <p class="tag"><span data-tr>Stüdyo yönetimi · PC tarayıcı</span><span data-en>Studio management · PC browser</span></p>
+          <p><span data-tr>Sıfır bütçeyle garajda bir film stüdyosu kur. Kebapçıdan kayıp kedisini arayan Nermin Teyze'ye, absürt müşterilerle görüntülü görüş; afişi, fragmanı ve dublajı kendin hazırla, sonra prömiyerde eleştirmenlerin karşısına çık.</span><span data-en>Start a film studio in a garage with no budget. Take video calls from absurd clients, from a kebab master to an old lady searching for her lost cat. Make the poster, the trailer and the dub yourself, then face the critics at the premiere.</span></p>
+          <span class="status"><span data-tr>Ön gösterim — geliştirme sürüyor</span><span data-en>Preview — still in development</span></span><br>
+          <a class="play" href="/greenlight-tycoon/"><span data-tr>Tarayıcıda oyna</span><span data-en>Play in your browser</span></a>
+          <p class="note"><span data-tr>Bilgisayarda Chrome veya Edge önerilir; ilk açılışta yaklaşık 50 MB indirir. Bağımsız bir yarışma projesidir; CapCut veya ByteDance ile bağlantılı değildir.</span><span data-en>Best on a computer with Chrome or Edge; the first launch downloads about 50 MB. An independent competition project, not affiliated with CapCut or ByteDance.</span></p>
+        </div>
+      </div>
+      <div class="shots wide">
+        <img src="img/greenlight-call.jpg" width="1280" height="720" loading="lazy" alt="Video call with a client and her cat">
+        <img src="img/greenlight-poster.jpg" width="1280" height="720" loading="lazy" alt="Designing a film poster">
+        <img src="img/greenlight-premiere.jpg" width="1280" height="720" loading="lazy" alt="Premiere results and reviews">
+        <img src="img/greenlight-studio.jpg" width="1280" height="720" loading="lazy" alt="The fully upgraded studio">
       </div>
     </article>
   </section>
